@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arni CSI Town Church</title>
+
+<style>
+:root {
+    --primary: #203467;
+    --secondary: #f9fafc;
+    --accent: #c21bfa;
+}
+
+* {
+    box-sizing: border-box;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif}
+
+body {
+    margin: 0;
+    background: var(--secondary);
+    font-size: 2rem;
+    color: #333;
+
+}
+
+/* HEADER */
+header {
+    background: url('/imag/pexels-aayushshah-14489969.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+     url('pexels-aayushshah-14489969.jpg') center/cover no-repeat; 
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 6rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 3rem;
+}
+
+/* NAV */
+nav {
+    background: rgb(216, 169, 231);
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    position: sticky;
+    font-size: 2rem;
+    top: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,.1);
+}
+
+nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 1000;
+}
+
+/* SECTIONS */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px; 
+    font-size: 1rem;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    font-size: 1rem;
+}
+
+.card {
+    background: rgb(192, 191, 240);
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+/* EVENTS */
+.event {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-left: 6px solid var(--accent);
+}
+
+/* FORM */
+form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+input, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #142850;
+}
+
+/* FOOTER */
+footer {
+    background: #0b1c2d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CSI Town Church Arni</h1>
+    <p>A Place to Belong. A Family to Grow With.</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="https://www.facebook.com/groups/261610081530897">Facebook</a>
+    <a href="https://maps.app.goo.gl/wCU7Ujpsqc3N75Fn7">Map</a>
+    <a href="#services">Services</a>
+    <a href="#events">Events</a>
+    <a href="#prayer">Prayer</a>
+    <a href="#contact">Contact</a>
+    <a href="#membership">Membership</a>
+    
+</nav>
+
+<section id="about">
+    <h2>About Our Church</h2>
+    <p style="text-align:center; font-size: 1.5rem; max-width:800px; margin:auto;">
+       CSI Arni Town Church is a place of worship, fellowship, and spiritual growth.
+    Our mission is to spread the love of Christ and help people grow in faith.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Service Times</h2>
+    <div class="services">
+        <div class="card">
+            <h3>Sunday Worship</h3>
+            <p>8:00 AM & 8:30 AM</p>
+            <h3>Sunday Service</h3>
+            <p>8:30 AM & 10:00 AM</p>
+        </div>
+        <div class="card">
+            <h3>Sunday School</h3>
+            <p>Sunday – 9:00-10:00 AM</p>
+        </div>
+        <div class="card">
+            <h3>Youth FellowShip Prayer & choir Practice </h3>
+            <p>Saturday – 07:00-09:00 PM</p>
+        </div>
+    </div>
+</section>
+
+<section id="events">
+    <h2>Upcoming Events</h2>
+    <div id="eventList"></div>
+</section>
+
+<section id="prayer">
+    <h2>Prayer Request</h2>
+    <form onsubmit="submitPrayer(event)">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <textarea id="request" rows="4" placeholder="Your Prayer Request" required></textarea>
+        <button type="submit">Submit Prayer Request</button>
+        <p id="message"></p>
+    </form>
+</section>
+
+<section id="membership"></section>
+<h2>To Be a part of church kindly register your details:</h2>
+<form onsubmit="registrationSubmit(event)">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="name" placeholder="Your Email Id" required>
+<input type="tel" id="name" placeholder="Your phone" required>
+<input type="text" id="name" placeholder="Your Address" required>
+<label>Enter your Gender</label>
+<select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option></select><br><br>
+<label>Are you Baptized?</label>
+<select id="baptized">
+        <option value="">Select</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+<button type="submit">Submit Here </button>
+        <p id="membershipmessage"></p>
+</form>
+    
+
+
+
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p style="text-align: center;">
+                  <p>SECRETARY:DON BASCO |  REV:AASAI THAMBI ABARAHAM | TREASURER:DANIEL MAGIMAINATHAN</p>
+                   📍 CSI Town Church Arni, Old Arcot Road<br>
+                   📞 9994772011<br>
+                     ✉ Csiarnitownchurch.org
+        
+    </p>
+</section>
+
+<footer>
+    <p>© 2026  CSI Town Church Arni |  Vellore Dioses</p>
+</footer>
+
+
+
+
+<script src="/index.js"></script>
+<
+</html>
